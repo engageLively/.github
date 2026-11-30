@@ -1,25 +1,17 @@
 # AGENTS.md
 
-This file contains the full engageLively engineering style guide so coding assistants can read it without opening any other files. The [canonical guide](https://github.com/engageLively/.github/blob/main/CONTRIBUTING.md) remains the source of truth for later revisions and adoption status. This embedded copy reflects [the guide at revision `db8fe1d`](https://github.com/engageLively/.github/tree/db8fe1d1ee9e68d1229d88b1c7ccfc51a4ff3ec3); carrying a copy into another repository does not update it automatically.
+Apply the relevant instructions below when writing, changing, testing, or reviewing code in an engageLively repository. Follow applicable repository and directory instructions. Use the repository's documented lint, test, and build commands; check its CI configuration if the commands are not listed. Report checks you could not run.
 
-Follow any applicable repository or directory instructions. In a code repository, add its exact lint, test, and build commands and any local exceptions near the top of this file. If they are not listed, use that repository's documentation and CI configuration to find them.
-
-## engageLively Engineering Style Guide
-
-> **Draft for discussion.** Nothing here is in force yet. Comments welcome, especially from the people who will be writing to it.
-
-These conventions are built on John Ousterhout's [*Tcl/Tk Engineering Manual*](https://www.tcl-lang.org/doc/engManual.pdf) (1994), which grew out of the Sprite operating system project at Berkeley. Read it. It is 23 pages, and most of what follows is that manual applied to the languages we use today. The Tcl C source code is the best demonstration of the manual in practice: open any file and see how far you get without having seen it before.
+Use the [canonical style guide](https://github.com/engageLively/.github/blob/main/CONTRIBUTING.md) to check for newer rules or a change in adoption status. While the guide is marked draft, use it as guidance, not as a mandatory review gate.
 
 ### Four rules that apply everywhere
 
-1. **We all do things the same way.** The manual says the exact conventions matter less than everyone following the same ones. Nobody here claims these are the best possible rules; they are the rules we follow.
-2. **Don't be weird.** Every language community has its own conventions for naming, layout, where documentation goes, and which tools check it. We follow them. Python code should look like Python, PowerShell like PowerShell. So there is no single set of syntax rules. There is one page of shared principles, plus one page per language that maps those principles onto that language's conventions.
+1. **Be consistent.** Follow the repository's established conventions rather than introducing a second style.
+2. **Follow the language's conventions.** Apply the shared rules and the relevant language section below for naming, layout, documentation, and tooling.
 3. **Document the contracts callers rely on.** Public interfaces and operations with meaningful side effects need a summary, results, and side effects in the same PR as the code. A short note is enough for an obvious private helper when it adds useful context. Missing or misleading documentation for a required contract blocks review.
 4. **Every branch and PR has a ticket.** The issue describes the problem the change solves, and the PR links it.
 
-This file lives in the organization's `.github` repository, so GitHub shows it on every engageLively repository that doesn't have its own `CONTRIBUTING.md`. A repository can add its own conventions by adding a `CONTRIBUTING.md` that links back here.
-
-### Pages
+### Choose the sections that apply
 
 | Page | Covers |
 | --- | --- |
@@ -33,19 +25,15 @@ This file lives in the organization's `.github` repository, so GitHub shows it o
 
 ### Enforcement
 
-A rule that is not enforced is a suggestion. Each language page names the linter that checks what can be checked mechanically, and CI must pass before merge. Whether documentation explains the *why* cannot be linted; that is the reviewer's job.
-
-### Working with coding assistants
-
-Keep a short checklist in the repository's `AGENTS.md` and link to this guide. Include the rules and checks that matter in that repository, such as the lint and test commands. Use CI for mechanical checks and review to judge whether the contracts and tests tell readers what they need to know.
+Run the applicable linters and tests. Require passing CI before merge under the adopted policy. When reviewing, check whether the documentation explains why and whether the tests verify behavior that matters; a passing linter does not answer either question.
 
 ### Applying the guide to existing code
 
 Apply these rules to new code and to the behavior a PR changes. Add or update the contract when the change affects a documented interface or its side effects. Keep existing filenames and command names when callers depend on them. Renaming a published entry point needs its own compatibility plan.
 
-### Open questions
+### Changelogs
 
-- Do we adopt a dated `CHANGES` log per repository (manual §9.1), with incompatible changes flagged so the next person deploying sees them?
+Follow the repository's existing changelog convention. Do not assume an organization-wide requirement for a dated `CHANGES` log.
 
 <a id="shared-code"></a>
 
